@@ -1,3 +1,5 @@
+This Wiki is still in progress as GTFS-ride is being finalized. For current detailed information, please refer to [reference.md](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md) 
+
 ## What is GTFS-ride?
 GTFS-ride is an open ridership data standard.
 
