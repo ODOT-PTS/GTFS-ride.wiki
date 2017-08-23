@@ -1,1 +1,11 @@
 # board_alight.txt
+If an agency collects disaggregate, stop-level ridership data,  [board_alight.txt](#board_alighttxt) may be used to record ridership boarding counts and additional supplementary data. If only more aggregate ridership data is collected, the agency should use [ridership.txt](#ridershiptxt) to record ridership counts.  It should be noted that unique combinations of **stop_id** and **trip_id** will not uniquely define a specific instance in time of arrival and boardings at a stop. Boardings and other counts will be aggregated across dates active as defined by a trip’s **service_id**. By including an optional timestamp, an agency can disaggregate counts to specifics instances of stop arrivals and boardings, and provide a calculated current load.
+
+# trip_capacity.txt
+The [trip_capacity.txt](#trip_capacitytxt) file identifies the capacity of a vehicle operating a trip on a given day to support crowding analysis in conjunction with [board_alight.txt](#board_alighttxt).
+
+# rider_trip
+If an agency can associate supplementary ridership data with a specific rider, [rider_trip.txt](#rider_triptxt) may be used to record the rider-generated details. Care should be exercised in the creation of the **rider_id** field to sufficiently anonymize a rider’s identity. The [rider_trip.txt](#rider_triptxt) file may be useful for origin/destination, rider demographic, fare structure, network configuration, transit equity, demand forecasting, and performance review studies. 
+
+# ridership.txt
+An agency may use the [ridership.txt](#ridershiptxt) file to record aggregate level ridership counts depending on agency capabilities and requirements.  If stop-level ridership counts are available, they should be recorded in [board_alight.txt](#board_alighttxt), but an agency may choose to also record the aggregated counts in [ridership.txt](#ridershiptxt) to aid in meeting specific reporting requirements or in generating user-defined reports. Many levels of specificity of aggregation are available through the many possible combinations of ID, time, and date fields. 
