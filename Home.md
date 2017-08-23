@@ -5,3 +5,6 @@ GTFS-ride is an open ridership data standard.
 
 ## What Problem Does GTFS-ride Solve?
 GTFS-ride uses the _required_ elements of GTFS and adds files necessary for ridership reporting. GTFS-ride allows transit agencies to share their ridership data with other agencies and organizations interesting in collecting and analyzing ridership data.
+
+
+![GTFS and GTFS-ride file relationships](https://github.com/ODOT-PTS/GTFS-ride/blob/master/wiki/images/Ride_GTFS%20relationship.png)
