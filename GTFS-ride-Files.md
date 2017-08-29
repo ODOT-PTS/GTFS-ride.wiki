@@ -3,16 +3,16 @@ There are two distinct uses of *board_alight.txt* as indicated by the **record_u
 
 1) Recording ridership counts (**0** entered in **record_use** field)
 
-   If an agency collects disaggregate, stop-level ridership data, *board_alight.txt* may be used to record ridership  
-   counts and additional supplementary data. If only more aggregate ridership data is collected, the agency   
-   should use [*ridership.txt*](#ridershiptxt) to record ridership counts. It is anticipated that agencies with highly  
-   detailed ridership data with utilize this optional file. All agencies with the capability to provide this level of  
-   detail are encouraged to use *board_alight.txt* as it could be of the greatest use for analysis and reporting. If an  
-   entry in *board_alight.txt* contains **0** in the **record_use** field, indicating the entry is recording ridership  
+   If an agency collects disaggregate, stop-level ridership data, *board_alight.txt* may be used to record ridership
+   counts and additional supplementary data. If only more aggregate ridership data is collected, the agency
+   should use [*ridership.txt*](#ridershiptxt) to record ridership counts. It is anticipated that agencies with highly
+   detailed ridership data with utilize this optional file. All agencies with the capability to provide this level of
+   detail are encouraged to use *board_alight.txt* as it could be of the greatest use for analysis and reporting. If an
+   entry in *board_alight.txt* contains **0** in the **record_use** field, indicating the entry is recording ridership
    counts, then either the **boardings** or the **alightings** fields should not be empty. An agency may choose to list 
    ridership counts in **boardings**, **alightings**, or both **boardings**and **alightings** depending on the 
    availability of this information. Supplementary information on ramp/lift/rack deployments and wheelchair and bike 
-   counts may also be included in their respective data fields if this data is collected at the stop-level.  
+   counts may also be included in their respective data fields if this data is collected at the stop-level.
    
    By including an optional time and date information in the **service_date**, **service_arrival_time**, and 
    **service_departure_time** fields, an agency can disaggregate ridership counts to specifics instances of stop arrivals. 
