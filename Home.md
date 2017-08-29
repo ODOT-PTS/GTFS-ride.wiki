@@ -1,7 +1,7 @@
-This Wiki is still in progress as GTFS-ride is being finalized. For current detailed information, please refer to [reference.md](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md) 
+This Wiki is still in progress as GTFS-ride is being finalized. For current detailed ridership standard information, please refer to [reference.md](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md). Please <a href='mailto:david.porter@oregonstate.edu,hooversy@oregonstate.edu,carletop@oregonstate.edu,fieldsbe@oregonstate.edu'>email the project developers</a> with any general questions or comments.
 
 ## What is GTFS-ride?
-GTFS-ride is an open, fixed-route transit ridership data standard.  GTFS-ride allows for improved ridership data collection, storing, sharing, reporting, and analysis. 
+GTFS-ride is an open, fixed-route transit ridership data standard developed through a partnership between the Oregon Department of Transportation and Oregon State University.  GTFS-ride allows for improved ridership data collection, storing, sharing, reporting, and analysis. 
 
 This standard uses the _required_ elements of GTFS and adds files necessary for ridership data standardization and reporting. GTFS-ride allows transit agencies to share their ridership data with other agencies and organizations interesting in collecting and analyzing ridership data.
 
