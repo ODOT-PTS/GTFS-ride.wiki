@@ -1,7 +1,44 @@
 # [board_alight.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#board_alighttxt)
-If an agency collects disaggregate, stop-level ridership data, *board_alight.txt* may be used to record ridership boarding counts and additional supplementary data. If only more aggregate ridership data is collected, the agency should use [*ridership.txt*](#ridershiptxt) to record ridership counts. It is anticipated that only agencies with higher detailed ridership data with utilize this optional file, but all those with the capability to provide this level of detail are encouraged to use *board_alight.txt* as it could be of the greatest use for analysis and reporting. Alternatively, *board_alight.txt* can be used to note services that were scheduled in GTFS and canceled or services that were not scheduled in GTFS but operated through the appropriate indication in the **schedule_relationship** field. 
+There are two distinct uses of *board_alight.txt* as indicated by the **record_use** data field: 
 
-It should be noted that unique combinations of **stop_id**, **trip_id**, and **stop_sequence** will not uniquely define a specific instance in time of arrival and boardings at a stop. Boardings and other counts will be aggregated across dates active as defined by a trip’s **service_id**. By including an optional timestamp, an agency can disaggregate counts to specifics instances of stop arrivals and boardings, and provide a calculated current load.
+1) Recording ridership counts (**0** entered in **record_use** field)
+
+   If an agency collects disaggregate, stop-level ridership data, *board_alight.txt* may be used to record ridership  
+   counts and additional supplementary data. If only more aggregate ridership data is collected, the agency   
+   should use [*ridership.txt*](#ridershiptxt) to record ridership counts. It is anticipated that agencies with highly  
+   detailed ridership data with utilize this optional file. All agencies with the capability to provide this level of  
+   detail are encouraged to use *board_alight.txt* as it could be of the greatest use for analysis and reporting. If an  
+   entry in *board_alight.txt* contains **0** in the **record_use** field, indicating the entry is recording ridership  
+   counts, then either the **boardings** or the **alightings** fields should not be empty. An agency may choose to list 
+   ridership counts in **boardings**, **alightings**, or both **boardings**and **alightings** depending on the 
+   availability of this information. Supplementary information on ramp/lift/rack deployments and wheelchair and bike 
+   counts may also be included in their respective data fields if this data is collected at the stop-level.  
+   
+   By including an optional time and date information in the **service_date**, **service_arrival_time**, and 
+   **service_departure_time** fields, an agency can disaggregate ridership counts to specifics instances of stop arrivals. 
+   This additional time information also enables the inclusion of a calculated vehicle load in the **current_load** 
+   field. It should be noted that unique combinations of **stop_id**, **trip_id**, and **stop_sequence** will not uniquely 
+   define a specific instance in time of an arrival at a stop. Boardings and other counts will be aggregated 
+   across the active dates in a trip’s **service_id** unless time and date information are provided.
+
+2) Recording service cancellation (**1** entered in **record_use** field)
+
+   An agency may use an entry in *board_alight.txt* as a placeholder to record services (e.g., trips and stop times) that 
+   are defined and scheduled through the associated GTFS feed, but that were canceled or not operated. This is indicated 
+   with a **1** in the **record_use** field and the appropriate selection in the **schedule_relationship** field. For 
+   example, if an agency wanted to record the cancellation of a whole trip, only the first five fields of 
+   **board_alight.txt** will be used (with the option to additionally include **service_date** information for 
+   specificity). The **trip_id** would be the ID of the trip that was cancelled, the **stop_id** and **stop_sequence** 
+   would correspond to the first stop of that trip, **record_use** would be **1**, and **schedule_relationship** would be 
+   **1** (**1** = Whole scheduled trip was cancelled). The following illustrates this example:
+   ```
+   trip_id,stop_id,stop_sequence,record_use,schedule_relationship
+   T1,S_A,1,1,1
+   ```
+
+Examples of *board_alight.txt*:  
+   [board_alight_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/board_alight_all.txt)  
+   [board_alight_simple.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/board_alight_simple.txt)
 
 # [trip_capacity.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#trip_capacitytxt)
 The *trip_capacity.txt* file identifies the capacity of a vehicle operating a trip on a given day to support crowding analysis in conjunction with [*board_alight.txt*](#board_alighttxt).
