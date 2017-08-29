@@ -41,7 +41,10 @@ Examples of *board_alight.txt*:
    [board_alight_simple.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/board_alight_simple.txt)
 
 # [trip_capacity.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#trip_capacitytxt)
-The *trip_capacity.txt* file identifies the capacity of a vehicle operating a trip on a given day to support crowding analysis in conjunction with [*board_alight.txt*](#board_alighttxt).
+The *trip_capacity.txt* file can be used to report the capacity of vehicles operating transit services to support crowding analysis in conjunction with [*board_alight.txt*](#board_alighttxt). If an agency collects disaggregate, stop-level data, the various fields (e.g., **boardings**, **alightings**, **current_load**, **bike_boardings**, etc.) in [*board_alight.txt*](#board_alighttxt) can be cross-referenced through the **trip_id** with the capacity fields (e.g., **seated_capacity**, **bike_capacity**, etc.) in *trip_capacity.txt* to support several types of analysis. 
+
+Examples of *trip_capacity.txt*:  
+[trip_capacity_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/trip_capacity_all.txt)
 
 # [rider_trip.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#rider_triptxt)
 If an agency can associate supplementary ridership data with a specific rider, *rider_trip.txt* may be used to record the rider-generated details. Care should be exercised in the creation of the **rider_id** field to sufficiently anonymize a rider’s identity. The *rider_trip.txt* file may be useful for origin/destination, rider demographic, fare structure, network configuration, transit equity, demand forecasting, and performance review studies. 
