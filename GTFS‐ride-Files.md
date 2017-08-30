@@ -40,18 +40,35 @@ Examples of *board_alight.txt*:
    [board_alight_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/board_alight_all.txt)  
    [board_alight_simple.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/board_alight_simple.txt)
 
+
 # [trip_capacity.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#trip_capacitytxt)
 The *trip_capacity.txt* file can be used to report the capacity of vehicles operating transit services to support crowding analysis in conjunction with [*board_alight.txt*](#board_alighttxt). If an agency collects disaggregate, stop-level data, the various fields (e.g., **boardings**, **alightings**, **current_load**, **bike_boardings**, etc.) in [*board_alight.txt*](#board_alighttxt) can be cross-referenced through the **trip_id** with the capacity fields (e.g., **seated_capacity**, **bike_capacity**, etc.) in *trip_capacity.txt* to support several types of analysis. 
 
 Examples of *trip_capacity.txt*:  
 [trip_capacity_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/trip_capacity_all.txt)
 
+
 # [rider_trip.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#rider_triptxt)
 If an agency can associate supplementary ridership data with a specific rider, *rider_trip.txt* may be used to record the rider-generated details. Care should be exercised in the creation of the **rider_id** field to sufficiently anonymize a rider’s identity. The *rider_trip.txt* file may be useful for origin/destination, rider demographic, fare structure, network configuration, transit equity, demand forecasting, and performance review studies. 
+
+Examples of *rider_trip.txt*:  
+[rider_trip_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/rider_trip_all.txt)  
+[rider_trip_simple.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/rider_trip_simple.txt)  
+
 
 # [ridership.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#ridershiptxt) 
 An agency may use the *ridership.txt* file to record aggregate level ridership counts depending on agency capabilities and requirements.  If stop-level ridership counts are available, they should be recorded in [*board_alight.txt*](#board_alighttxt), but an agency may choose to also record the aggregated counts in *ridership.txt* to aid in meeting specific reporting requirements or in generating user-defined reports. 
 
 Many levels of specificity of aggregation are available through the many possible combinations of ID, time, and date fields. For example, an agency which collects only daily, route-level ridership data can input the counts in the **total_boardings** and **total_alightings** fields and specify the associated **route_id** (note: total boardings should equal total alightings for all levels of riderships higher than stop-level). Alternatively, an agency which collects stop-level data for each instance of a vehicle arrival may input ridership data at this lowest level or aggregate the data into any higher level desired. For example, an agency in this scenario may input ridership counts for "all Saturdays between 8 and 10 a.m. in the month of June" for any particular stop, trip, route & direction, route, or agency by indicating this aggregation level using the appropriate data fields. Also, the ridership standard has been designed to support multi-agency GTFS feeds. Therefore, ridership counts in *ridership.txt* without any associated GTFS identifiers would indicate aggregated counts over all services specified in the associated GFTS feed files over the date range indicated in *ridership.txt*.
 
+Examples of *ridership.txt*:  
+[ridership_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/ridership_all.txt)  
+[ridership_simple.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/ridership_simple.txt)  
+
+
 # [ride_feed_info.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#ride_feed_infotxt)
+
+
+
+Examples of *ride_feed_info.txt*:  
+[ride_feed_info_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/ride_feed_info_all.txt)  
