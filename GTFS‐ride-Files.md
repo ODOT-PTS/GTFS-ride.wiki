@@ -61,7 +61,7 @@ An agency may use the *ridership.txt* file to record aggregate level ridership c
 
 Many levels of specificity of aggregation are available through the many possible combinations of ID, time, and date fields. For example, an agency which collects only daily, route-level ridership data can input the counts in the **total_boardings** and **total_alightings** fields and specify the associated **route_id** (note: total boardings should equal total alightings for all levels of riderships higher than stop-level).  
 
-Alternatively, an agency which collects stop-level data for each instance of a vehicle arrival may input ridership data at this lowest level or aggregate the data into any higher level desired. For example, an agency in this scenario may input ridership counts for "all Saturdays between 8 and 10 a.m. in the month of June" for any particular stop, trip, route & direction, route, or agency by indicating this aggregation level using the appropriate data fields.  
+Alternatively, an agency which collects stop-level data for each instance of a vehicle arrival may input ridership data at this lowest level or aggregate the data into any higher level desired. For example, an agency in this scenario may input ridership counts for "all Saturdays between 8 and 10 a.m. in the month of June" for any particular stop, trip, route & direction, route, or agency by indicating this aggregation level using the appropriate data fields. For more straightforward aggregation, an agency may simply indicate a **servic_id** contained in [*calendar.txt*](https://github.com/google/transit/blob/master/gtfs/spec/en/reference.md#calendartxt) over which the supplied counts are combined. 
 
 Also, the ridership standard has been designed to support multi-agency GTFS feeds. Therefore, ridership counts in *ridership.txt* without any associated GTFS identifiers would indicate aggregated counts over all services specified in the associated GFTS feed files over the date range indicated in *ridership.txt*.
 
@@ -71,8 +71,9 @@ Examples of *ridership.txt*:
 
 
 # [ride_feed_info.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#ride_feed_infotxt)
+The main purpose of *ride_feed_info.txt* is to provide additional information about the files that make up a GTFS-ride feed. The required data field **ride_files** serves to indicate which GFTS-ride specific files are employed in the feed to contain valid ridership data. Note that *trip_capacity.txt* alone is not among the options for **ride_files** as it alone would not constitute a valid GTFS-ride feed since it does not contain any ridership data. The selection for **ride_files** should correspond to included files in the GTFS-ride feed. For example, if valid ridership data is placed only in [*board_alight.txt*](#board_alighttxt) and [*ridership.txt*](#ridershiptxt), then then **4** should be selected for the **ride_files** field, and the [*rider_trip.txt*](#ridertriptxt) file should not be included in the GTFS-ride feed. 
 
-
+The other primary functions of *ride_feed_info.txt* are to indicate the active dates and current version number of the GTFS-ride feed, and to relate the GTFS-ride feed with its corresponding GTFS feed. The **gtfs_feed_date** field will indicate the date on which the active GTFS feed files were obtained to become files in the GTFS-ride feed, thereby tying the ridership data in GTFS-ride to the state of the transit network on which it occurred. 
 
 Examples of *ride_feed_info.txt*:  
 [ride_feed_info_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/ride_feed_info_all.txt)  
