@@ -28,9 +28,9 @@ There are two distinct uses of *board_alight.txt* as indicated by the **record_u
    with a **1** in the **record_use** field and the appropriate selection in the **schedule_relationship** field. For 
    example, if an agency wanted to record the cancellation of a whole trip, only the first five fields of 
    *board_alight.txt* will be used (with the option to additionally include **service_date** information for 
-   specificity). The **trip_id** would be the ID of the trip that was cancelled, the **stop_id** and **stop_sequence** 
+   specificity). The **trip_id** would be the ID of the trip that was canceled, the **stop_id** and **stop_sequence** 
    would correspond to the first stop of that trip, **record_use** would be **1**, and **schedule_relationship** would be 
-   **1** (**1** = Whole scheduled trip was cancelled). The following illustrates this example:
+   **1** (**1** = Whole scheduled trip was canceled). The following illustrates this example:
    ```
    trip_id,stop_id,stop_sequence,record_use,schedule_relationship
    T1,S_A,1,1,1
