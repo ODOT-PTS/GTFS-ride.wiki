@@ -49,7 +49,7 @@ Examples of *trip_capacity.txt*:
 
 
 # [rider_trip.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md#rider_triptxt)
-If an agency can associate supplementary ridership data with a specific rider, *rider_trip.txt* may be used to record the rider-generated details. Care should be exercised in the creation of the **rider_id** field to sufficiently anonymize a rider’s identity. The *rider_trip.txt* file may be useful for origin/destination, rider demographic, fare structure, network configuration, transit equity, demand forecasting, and performance review studies. 
+If an agency can associate supplementary ridership data with a specific rider, *rider_trip.txt* may be used to record the rider-generated details. Care should be exercised in the creation of the **rider_id** field to anonymize a rider's identity sufficiently. The *rider_trip.txt* file may be useful for origin/destination, rider demographic, fare structure, network configuration, transit equity, demand forecasting, and performance review studies. 
 
 Examples of *rider_trip.txt*:  
 [rider_trip_all.txt](https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/examples/ride-specific/rider_trip_all.txt)  
